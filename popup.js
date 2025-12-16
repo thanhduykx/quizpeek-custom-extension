@@ -1,3 +1,4 @@
+// Copyright (c) Thanh Duy-Steve Author (@thanhduykx) - original contributions. https://github.com/thanhduykx
 // QuizPeek Pro - Popup Script
 
 document.addEventListener('DOMContentLoaded', async () => {

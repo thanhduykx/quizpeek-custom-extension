@@ -1,3 +1,4 @@
+// Copyright (c) Thanh Duy-Steve Author (@thanhduykx) - original contributions. https://github.com/thanhduykx
 // QuizPeek Pro - Content Script (Ultra Minimal & Stealth)
 (function () {
   if (window.__quizpeek_initialized) return;

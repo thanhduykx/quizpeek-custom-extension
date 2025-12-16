@@ -1,3 +1,4 @@
+// Copyright (c) Thanh Duy-Steve Author (@thanhduykx) - original contributions. https://github.com/thanhduykx
 // Structured Gemini AI solver and bounded media loader for Wayground DOM questions.
 
 const GEMINI_API_BASE = 'https://generativelanguage.googleapis.com/v1beta/models';
