@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>QuizPeek Pro Settings</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="brand">
+        <h1>QuizPeek <span>Pro</span></h1>
+        <span class="version" id="extension-version"></span>
+      </div>
+      <button class="key-status" id="key-status" type="button" aria-controls="gemini-settings">Cấu hình key</button>
+    </header>
+
+    <!-- Live Wayground Q&A -->
+    <div id="wg-live-card" class="live-card hidden">
+      <div class="live-row">
+        <span class="live-tag">Câu hỏi</span>
+        <span id="wg-live-q" class="live-val">-</span>
+      </div>
+      <div class="live-row">
+        <span class="live-tag ans">Gợi ý</span>
+        <span id="wg-live-a" class="live-val">-</span>
+      </div>
+    </div>
+
+    <section class="card actions" aria-label="Thao tác nhanh">
+      <button class="btn btn-wayground" id="btn-solve-dom">
+        <span>Giải trên Wayground</span><kbd>Alt+K</kbd>
+      </button>
+      <div class="action-grid">
+        <button class="btn" id="btn-snip"><span>Khoanh vùng</span><kbd>Alt+Q</kbd></button>
+        <button class="btn" id="btn-full-tab"><span>Chụp tab</span><kbd>Alt+S</kbd></button>
+      </div>
+      <p class="action-status" id="action-status" role="status"></p>
+    </section>
+
+    <!-- Wayground DOM Auto-Click Settings -->
+    <div class="card">
+      <h2 class="card-title">Cài đặt Wayground</h2>
+
+      <label class="toggle-row">
+        <span>Tự động giải khi sang câu mới</span>
+        <input type="checkbox" role="switch" id="wg-auto-solve" checked>
+      </label>
+
+      <label class="toggle-row">
+        <span>Tô viền đáp án gợi ý</span>
+        <input type="checkbox" role="switch" id="wg-highlight" checked>
+      </label>
+
+      <label class="toggle-row">
+        <span>Tự chọn đáp án</span>
+        <input type="checkbox" role="switch" id="wg-autoclick" checked>
+      </label>
+
+      <label class="toggle-row">
+        <span>Ẩn bảng kết quả</span>
+        <input type="checkbox" role="switch" id="wg-silent">
+      </label>
+
+      <div class="form-group">
+        <div class="slider-header">
+          <label for="wg-delay">Chờ trước khi chọn đáp án</label>
+          <output class="slider-val" id="wg-delay-val" for="wg-delay">Tức thì</output>
+        </div>
+        <input type="range" id="wg-delay" min="0" max="15" step="0.5" value="0">
+      </div>
+
+      <div class="form-group">
+        <div class="slider-header">
+          <label for="wg-cooldown">Giãn cách yêu cầu Gemini</label>
+          <output class="slider-val" id="wg-cooldown-val" for="wg-cooldown">Tắt</output>
+        </div>
+        <input type="range" id="wg-cooldown" min="0" max="15" step="0.5" value="0">
+      </div>
+    </div>
+
+    <details class="card disclosure" id="gemini-settings">
+      <summary>Cấu hình Gemini</summary>
+      <div class="disclosure-body">
+        <div class="form-group">
+          <label for="api-key">Gemini API Key</label>
+          <div class="input-password-wrapper">
+            <input type="password" id="api-key" placeholder="AIzaSy..." autocomplete="off">
+            <button type="button" class="btn-toggle-pwd" id="btn-toggle-pwd" aria-controls="api-key">Hiện</button>
+          </div>
+          <p class="helper-text">
+            Chưa có Key?
+            <a href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener noreferrer">Lấy miễn phí tại Google AI Studio ↗</a>
+          </p>
+        </div>
+
+        <div class="form-group">
+          <label for="ai-model">Mô hình</label>
+          <select id="ai-model">
+            <option value="gemini-3.5-flash-lite" selected>Gemini 3.5 Flash-Lite</option>
+            <option value="gemini-3.8-flash">Gemini 3.8 Flash</option>
+            <option value="gemini-3.1-pro-preview">Gemini 3.1 Pro Preview</option>
+            <option value="gemini-2.5-flash">Gemini 2.5 Flash</option>
+            <option value="gemini-2.5-pro">Gemini 2.5 Pro</option>
+            <option value="custom">Nhập Model ID khác</option>
+          </select>
+          <div id="custom-model-box" style="display: none; margin-top: 6px;">
+            <input type="text" id="custom-model-input" aria-label="Model ID tùy chỉnh" placeholder="VD: gemini-3.5-flash-lite, gemini-2.5-flash...">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="answer-detail">Cách hiển thị đáp án</label>
+          <select id="answer-detail">
+            <option value="concise">Ngắn gọn (Chỉ đáp án)</option>
+            <option value="detailed">Chi tiết (Kèm giải thích ngắn)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="custom-prompt">Chỉ dẫn bổ sung</label>
+          <textarea id="custom-prompt" rows="2" placeholder="VD: Hãy ưu tiên giải thích ngắn gọn bằng tiếng Việt..."></textarea>
+        </div>
+
+        <div class="form-group checkbox-group">
+          <label class="toggle-row">
+            <span>Ưu tiên tốc độ</span>
+            <input type="checkbox" role="switch" id="fast-mode" aria-describedby="fast-mode-help">
+          </label>
+          <p class="helper-text" id="fast-mode-help">Gemini dùng chế độ suy luận mặc định khi tắt mục này.</p>
+        </div>
+
+        <button class="btn btn-save" id="btn-save">Lưu cấu hình</button>
+        <div class="save-status" id="save-status" role="status"></div>
+      </div>
+    </details>
+
+    <details class="card disclosure">
+      <summary>Phím tắt</summary>
+      <dl class="shortcut-list">
+        <div><dt><kbd>Alt+K</kbd></dt><dd>Giải trên Wayground</dd></div>
+        <div><dt><kbd>Alt+Q</kbd></dt><dd>Khoanh vùng</dd></div>
+        <div><dt><kbd>Alt+S</kbd></dt><dd>Chụp tab</dd></div>
+        <div><dt><kbd>Alt+X</kbd></dt><dd>Ẩn hoặc hiện bảng kết quả</dd></div>
+        <div><dt><kbd>Esc</kbd></dt><dd>Đóng bảng kết quả hoặc hủy khoanh vùng</dd></div>
+      </dl>
+    </details>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

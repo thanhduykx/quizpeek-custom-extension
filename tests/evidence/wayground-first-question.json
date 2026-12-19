@@ -1,0 +1,37 @@
+{
+  "quiz": "Vòng quanh thế giới",
+  "source": "https://wayground.com/join/quiz/62ff9b9a42f96b001d17fb24/start",
+  "scope": "First question only; exact extraction function evaluated on live DOM, not full installed extension or AI provider.",
+  "allFiveChoicesRead": true,
+  "noAnswerSelected": true,
+  "options": [
+    {
+      "selected": "false",
+      "text": "Nhật Bản"
+    },
+    {
+      "selected": "false",
+      "text": "Tiếng Việt"
+    },
+    {
+      "selected": "false",
+      "text": "Nam Triều Tiên"
+    },
+    {
+      "selected": "false",
+      "text": "Đài Loan"
+    },
+    {
+      "selected": "false",
+      "text": "Trung Quốc"
+    }
+  ],
+  "result": {
+    "hasVisual": true,
+    "text": "1\n/\n8\nQuốc gia có mức tiêu thụ hải sản cao nhất. Đất nước này cũng có một thành phố có mật độ dân số cao nhất thế giới. Một đất nước nổi tiếng với truyện tranh manga và phim hoạt hình anime, một trong những tác phẩm nổi tiếng nhất là Bảy viên ngọc rồng.\nNhật Bản\n1\nTiếng Việt\n2\nNam Triều Tiên\n3\nĐài Loan\n4\nTrung Quốc\n5"
+  },
+  "viewport": {
+    "height": 1000,
+    "width": 1440
+  }
+}

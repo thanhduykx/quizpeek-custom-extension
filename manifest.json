@@ -1,0 +1,96 @@
+{
+  "manifest_version": 3,
+  "name": "QuizPeek Pro - AI Quiz Assistant",
+  "version": "1.1.0",
+  "description": "Trợ lý AI giải trắc nghiệm thông minh: tự động đọc DOM & click đáp án trực tiếp trên Wayground, hỗ trợ khoanh vùng và chụp tab.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "activeTab",
+    "storage",
+    "tabs",
+    "scripting",
+    "contextMenus"
+  ],
+  "host_permissions": [
+    "https://generativelanguage.googleapis.com/*",
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "QuizPeek Pro Settings & Actions"
+  },
+  "commands": {
+    "solve-dom": {
+      "suggested_key": {
+        "default": "Alt+K",
+        "mac": "Alt+K"
+      },
+      "description": "Đọc DOM và chọn đáp án trực tiếp trên Wayground"
+    },
+    "snip-and-solve": {
+      "suggested_key": {
+        "default": "Alt+Q",
+        "mac": "Alt+Q"
+      },
+      "description": "Kéo chọn vùng câu hỏi và giải bằng AI"
+    },
+    "full-tab-solve": {
+      "suggested_key": {
+        "default": "Alt+S",
+        "mac": "Alt+S"
+      },
+      "description": "Chụp toàn bộ tab màn hình và giải"
+    },
+    "toggle-hud": {
+      "suggested_key": {
+        "default": "Alt+X",
+        "mac": "Alt+X"
+      },
+      "description": "Ẩn / Hiện bảng kết quả nổi"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://wayground.com/*",
+        "https://*.wayground.com/*",
+        "https://quizizz.com/*",
+        "https://*.quizizz.com/*"
+      ],
+      "js": [
+        "wayground-adapter.js",
+        "content.js"
+      ],
+      "run_at": "document_idle",
+      "all_frames": true
+    },
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "exclude_matches": [
+        "https://wayground.com/*",
+        "https://*.wayground.com/*",
+        "https://quizizz.com/*",
+        "https://*.quizizz.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}
