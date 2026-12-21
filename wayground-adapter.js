@@ -1,3 +1,4 @@
+// Copyright (c) Thanh Duy-Steve Author (@thanhduykx) - original contributions. https://github.com/thanhduykx
 // Wayground (formerly Quizizz) DOM extraction, highlighting, and direct DOM clicking adapter.
 (function initWaygroundAdapter(global) {
   'use strict';

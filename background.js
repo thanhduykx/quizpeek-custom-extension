@@ -1,3 +1,4 @@
+// Copyright (c) Thanh Duy-Steve Author (@thanhduykx) - original contributions. https://github.com/thanhduykx
 // QuizPeek Pro - Background Service Worker (Wayground DOM Auto-Click + Snip/Capture)
 
 import { SolverError, bufferToBase64, requestGeminiWithThinkingFallback, solveWaygroundQuestion } from './core/solver.js';
